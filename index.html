@@ -132,10 +132,10 @@ function initPixel(){
 }
 function track(ev,p){ try{ if(window.fbq) fbq('track',ev,p||{}); }catch(e){} }
 function trackC(ev,p){ try{ if(window.fbq) fbq('trackCustom',ev,p||{}); }catch(e){} }
-/* Regra (Lucas, 01/12/2026): só agenda quem fatura acima de R$30 mil E aceita o investimento (ICP).
-   Fatura até R$30 mil e aceita, ou fatura acima e não aceita: vai para o WhatsApp com mensagem pronta.
+/* Regra (Lucas, 01/12/2026): agenda quem aceita o investimento (ICP), em qualquer faixa de faturamento.
+   Fatura acima de R$30 mil e não aceita: vai para o WhatsApp com mensagem pronta.
    Fatura até R$30 mil e não aceita: tela de agradecimento com o Instagram. Só o ICP alimenta Lead/CompleteRegistration. */
-function isICP(){ return data.inv==="Sim" && data.fat!==FAT_BAIXO; }
+function isICP(){ return data.inv==="Sim"; }
 function rota(){ if(isICP()) return "agenda"; if(data.fat===FAT_BAIXO && data.inv!=="Sim") return "fim"; return "wa"; }
 function send(){
   var q=new URLSearchParams(location.search), body=new URLSearchParams(), E=CONFIG.entry;
@@ -187,7 +187,7 @@ function vCover(s){
    '<h1><span class="em" aria-hidden="true">💎</span>Mais <span class="gd">clientes de alto padrão</span> para sua clínica de laser</h1>'+
    '<div class="rule"></div>'+
    '<ul class="bul"><li><span class="e" aria-hidden="true">✨</span>Mais clientes fechando pacote</li><li><span class="e" aria-hidden="true">🎯</span>Anúncios feitos só para clínicas</li><li><span class="e" aria-hidden="true">📅</span>Funil com formulário e agenda</li><li><span class="e" aria-hidden="true">🏆</span>Agência focada em clínicas</li></ul>'+
-   '<p class="foot">→ Exclusivo para clínicas que faturam +R$30 mil/mês</p>'+
+   '<p class="foot">→ Exclusivo para clínicas que já investem ou aceitam investir pelo menos R$1.500/mês</p>'+
    '<div class="spacer"></div><button class="btn" id="go">Quero mais clientes →</button>'+
    '<p class="priv">5 perguntas rápidas · menos de 1 minuto</p>';
   $("go").addEventListener("click",function(){ go("nome"); });
