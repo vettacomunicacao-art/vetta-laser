@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121014">
+<title>Avaliação gratuita · Laser 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121014; --card:#1C1A1D; --fg:#F4EEE3; --muted:#AFA596; --border:#39332B;
+    --gold:#C9A769; --gold-soft:rgba(201,167,105,.35); --accent-fg:#161310;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:'Montserrat',system-ui,sans-serif;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    background-image: radial-gradient(circle at 50% -10%, rgba(201,167,105,.10), transparent 55%);
+  }
+  .serif{font-family:'Playfair Display',serif; font-weight:400;}
+  .wrap{width:100%; max-width:460px; padding:28px 0 56px;}
+
+  .top{display:flex; align-items:center; gap:16px; margin-bottom:34px; visibility:hidden;}
+  .top.show{visibility:visible;}
+  .back{
+    width:34px;height:34px;border-radius:50%;background:transparent; border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center; cursor:pointer; color:var(--muted); flex-shrink:0; font-size:14px;
+  }
+  .ptrack{flex:1; height:1px; background:var(--border); position:relative;}
+  .ptrack i{display:block; height:1px; background:var(--gold); transition:width .35s ease; width:0%; position:absolute; top:0; left:0;}
+
+  #screen{animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+  /* hero */
+  .mark{
+    width:60px;height:60px;border-radius:50%; margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif; font-size:21px; color:var(--gold);
+    border:1px solid var(--gold-soft); position:relative;
+  }
+  .mark::before{content:''; position:absolute; inset:-5px; border-radius:50%; border:1px solid var(--border);}
+  .tag{display:block; text-align:center; letter-spacing:.22em; font-size:11.5px; color:var(--gold); text-transform:uppercase; margin-bottom:22px; font-weight:600;}
+  .hr{width:46px; height:1px; background:var(--gold-soft); margin:0 auto 22px;}
+  .headline{text-align:center; margin:0 0 32px;}
+  .headline h1{font-size:34px; line-height:1.22; margin:0; font-weight:400;}
+  .headline h1 em{font-style:italic; color:var(--gold);}
+  .features{display:flex; flex-direction:column; gap:10px; margin-bottom:20px;}
+  .feature{display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--border); border-radius:4px; padding:15px 18px; font-size:14px;}
+  .feature svg{flex-shrink:0; width:18px; height:18px; color:var(--gold);}
+  .subnote{text-align:center; color:var(--muted); font-size:12.5px; margin:0 0 26px; letter-spacing:.04em;}
+  .cta{display:block; width:100%; border:1px solid var(--gold); border-radius:2px; background:var(--gold); color:var(--accent-fg); font:inherit; font-weight:700; letter-spacing:.14em; font-size:13px; text-transform:uppercase; padding:19px 20px; cursor:pointer;}
+  .cta-sub{text-align:center; color:var(--muted); font-size:12px; margin-top:14px;}
+
+  .qlabel{letter-spacing:.2em; font-size:11.5px; color:var(--gold); text-transform:uppercase; font-weight:600; margin:0 0 14px;}
+  .qt{font-size:24px; line-height:1.35; margin:0 0 10px; font-weight:400;}
+  .qs{color:var(--muted); font-size:13.5px; margin:0 0 26px; line-height:1.6;}
+
+  input[type=text], input[type=tel]{
+    width:100%; padding:16px 2px; border:none; border-bottom:1px solid var(--border);
+    background:transparent; color:var(--fg); font:inherit; font-size:17px; outline:none; margin-bottom:10px; border-radius:0;
+  }
+  input[type=text]:focus, input[type=tel]:focus{border-bottom-color:var(--gold);}
+  input::placeholder{color:#5c564c;}
+  .err{color:#D98080; font-size:12.5px; min-height:16px; margin-bottom:12px;}
+  .row{display:flex; align-items:center; gap:16px;}
+  .ok{border:1px solid var(--gold); border-radius:2px; padding:13px 28px; font:inherit; font-weight:700; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; background:var(--gold); color:var(--accent-fg);}
+  .hint{color:var(--muted); font-size:12.5px;}
+
+  .opts{display:flex; flex-direction:column; gap:9px;}
+  .opt{display:flex; align-items:center; gap:16px; width:100%; text-align:left; padding:16px 18px; border-radius:3px; border:1px solid var(--border); background:var(--card); color:var(--fg); font:inherit; font-size:14.5px; cursor:pointer;}
+  .opt b{flex-shrink:0; width:28px; height:28px; border:1px solid var(--gold-soft); color:var(--gold); font-family:'Playfair Display',serif; font-weight:400; font-size:13px; display:flex; align-items:center; justify-content:center; border-radius:50%;}
+  .opts.sq .opt b{border-radius:3px;}
+  .opt.sel{border-color:var(--gold);}
+  .opts.sq .opt.sel{background:var(--gold); color:var(--accent-fg);}
+  .opts.sq .opt.sel b{background:var(--accent-fg); color:var(--gold); border-color:var(--accent-fg);}
+  .continuar{display:block; width:100%; border:1px solid var(--gold); border-radius:2px; background:var(--gold); color:var(--accent-fg); font:inherit; font-weight:700; letter-spacing:.14em; font-size:13px; text-transform:uppercase; padding:18px 20px; cursor:pointer; margin-top:22px;}
+  .continuar:disabled{opacity:.3; cursor:not-allowed; background:transparent; color:var(--muted); border-color:var(--border);}
+
+  .calbox{min-height:480px; border-radius:6px; overflow:hidden; border:1px solid var(--border);}
+
+  .fine{text-align:center; color:var(--muted); font-size:11.5px; margin-top:34px; line-height:1.6; opacity:.75;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top" id="top"><button class="back" id="back" aria-label="Voltar">←</button><div class="ptrack"><i id="prog"></i></div></div>
+  <main id="screen"></main>
+  <p class="fine">Laser 4 · Clínica de Depilação a Laser — Teófilo Otoni/MG<br>Seus dados são usados só para contato sobre sua avaliação.</p>
+</div>
+
+<script>
+"use strict";
+/* ====== CONFIGURAÇÃO ====== */
+var CONFIG = {
+  pixelId: "", /* TODO: preencher com o ID numérico do "Pixel Laser4 Clinic" antes de subir a campanha */
+  calLink: "vettacomunicacao/avaliacao-gratuita-laser-4",
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSfueFqcyVyWDUhsx_m6HmjmFbZThzSbkiLXVd3BFgt80gd2Rg/formResponse",
+  entry: {
+    nome: "entry.573813768",
+    whats: "entry.832140409",
+    areas: "entry.233583313",
+    bairro: "entry.1456868585",
+    investimento: "entry.1491224740",
+    origem: "entry.1045369980",
+    procura: "entry.431312330"
+  }
+};
+var TOTAL = 6;
+var data = { nome:"", whats:"", procura:"", areas:[], bairro:"", investimento:"" };
+var step = "cover", history_ = [];
+var NUM = { nome:1, procura:2, areas:3, bairro:4, investimento:5, whats:6, agenda:6 };
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* ---- Pixel ---- */
+function initPixel(){
+  if(!CONFIG.pixelId || window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',CONFIG.pixelId); fbq('track','PageView');
+}
+function track(ev,p){ try{ if(window.fbq) fbq('track',ev,p||{}); }catch(e){} }
+
+/* ---- Envio para o Google Form (silencioso, sem sair da página) ---- */
+function send(){
+  var q=new URLSearchParams(location.search), body=new URLSearchParams(), E=CONFIG.entry;
+  body.append(E.nome, data.nome);
+  body.append(E.whats, data.whats);
+  body.append(E.areas, data.areas.join(", "));
+  body.append(E.bairro, data.bairro);
+  body.append(E.investimento, data.investimento);
+  body.append(E.procura, data.procura);
+  body.append(E.origem, (q.get("utm_source")||"direto")+(q.get("utm_campaign")?" / "+q.get("utm_campaign"):""));
+  try{ return fetch(CONFIG.form,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).catch(function(){}); }catch(e){}
+}
+
+/* ---- Navegação ---- */
+function go(to,push){ if(push!==false) history_.push(step); step = to; render(); window.scrollTo(0,0); }
+function back(){ if(!history_.length) return; step = history_.pop(); render(); }
+$("back").addEventListener("click", back);
+function progress(){
+  $("prog").style.width = ((NUM[step]||0)/TOTAL*100)+"%";
+  $("top").classList.toggle("show", step!=="cover");
+  $("back").style.visibility = (step==="cover" || !history_.length) ? "hidden" : "visible";
+}
+function qn(n){ return '<p class="qlabel">Pergunta '+n+' de 6</p>'; }
+
+/* ---- Telas ---- */
+function render(){
+  var s = $("screen");
+  progress();
+  ({cover:vCover,nome:vNome,procura:vProcura,areas:vAreas,bairro:vBairro,investimento:vInvestimento,whats:vWhats,agenda:vAgenda})[step](s);
+}
+
+function vCover(s){
+  s.innerHTML =
+   '<div class="mark">L4</div><span class="tag">Laser 4 · Teófilo Otoni</span><div class="hr"></div>'+
+   '<div class="headline"><h1 class="serif">Depilação a laser<br><em>com cuidado de clínica</em></h1></div>'+
+   '<div class="features">'+
+     '<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 21 18 6M14 2l8 8M9 7 7 9M6 12l2 2M3 21l3-1 1-3"/></svg>Diga adeus à lâmina e à cera</div>'+
+     '<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Avaliação personalizada para a sua pele</div>'+
+     '<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Você escolhe o dia e o horário</div>'+
+     '<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Em Teófilo Otoni, perto de você</div>'+
+   '</div>'+
+   '<p class="subnote">Atendimento para Teófilo Otoni e região</p>'+
+   '<button type="button" class="cta" id="go">Agendar minha avaliação</button>'+
+   '<p class="cta-sub">Leva menos de 1 minuto</p>';
+  $("go").addEventListener("click", function(){ go("nome"); });
+}
+
+function textStep(s,n,title,sub,inputHtml,validate,onOk){
+  s.innerHTML = qn(n)+'<h2 class="qt serif">'+title+'</h2>'+(sub?'<p class="qs">'+sub+'</p>':'')+
+    inputHtml+'<div class="err" id="err"></div>'+
+    '<div class="row"><button class="ok" id="ok" disabled>OK ✓</button><span class="hint">ou aperte Enter ↵</span></div>';
+  var input = s.querySelector("input"), ok = $("ok"), err = $("err");
+  function check(){ var r = validate(input.value); ok.disabled = !!r.error; err.textContent = ""; return r; }
+  function submit(){ var r = check(); if(r.error){ err.textContent = r.error; return; } onOk(r.value); }
+  input.addEventListener("input", check);
+  input.addEventListener("keydown", function(e){ if(e.key==="Enter" && !ok.disabled){ submit(); } });
+  ok.addEventListener("click", submit);
+  return input;
+}
+
+function vNome(s){
+  var i = textStep(s,1,"Como podemos te chamar?","",
+    '<input id="in" type="text" autocomplete="name" placeholder="Seu nome">',
+    function(v){ return v.trim().length>1 ? {value:v.trim()} : {error:""}; },
+    function(v){ data.nome=v; go("procura"); });
+  i.value = data.nome; i.focus();
+}
+
+function optStep(s,n,title,sub,list,multi,current,onNext,extra){
+  s.innerHTML = qn(n)+'<h2 class="qt serif">'+title+'</h2>'+(sub?'<p class="qs">'+sub+'</p>':'')+
+    '<div class="opts'+(multi?' sq':'')+'" role="'+(multi?'group':'radiogroup')+'">'+
+    list.map(function(o,idx){ var L=String.fromCharCode(65+idx); var sel = multi ? current.indexOf(o)>-1 : current===o;
+      return '<button type="button" class="opt'+(sel?' sel':'')+'" data-v="'+esc(o)+'"><b>'+L+'</b>'+esc(o)+'</button>'; }).join("")+
+    '</div>'+(extra||"");
+  var done = false;
+  s.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.dataset.v;
+      if(multi){
+        var idx = data.areas.indexOf(v);
+        if(idx===-1){ data.areas.push(v); btn.classList.add("sel"); } else { data.areas.splice(idx,1); btn.classList.remove("sel"); }
+        var cont = $("continuar"); if(cont) cont.disabled = data.areas.length===0;
+      } else {
+        if(done) return; done = true;
+        s.querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("sel", b===btn); });
+        setTimeout(function(){ onNext(v); }, 220);
+      }
+    });
+  });
+  if(multi){
+    s.insertAdjacentHTML("beforeend",'<button type="button" class="continuar" id="continuar" '+(data.areas.length?'':'disabled')+'>Continuar</button>');
+    $("continuar").addEventListener("click", function(){ onNext(); });
+  }
+}
+
+function vProcura(s){
+  optStep(s,2,"O que você mais procura na sua depilação?","",
+    ["Parar de depender de lâmina e cera","Menos pelos encravados e irritação","Mais praticidade no dia a dia","Uma pele mais lisinha e uniforme"],
+    false, data.procura,
+    function(v){ data.procura=v; go("areas"); });
+}
+
+function vAreas(s){
+  optStep(s,3,"Quais áreas você deseja tratar?","Pode marcar mais de uma.",
+    ["Axilas","Virilha","Buço ou rosto","Pernas","Braços","Outras áreas do corpo"],
+    true, data.areas,
+    function(){ go("bairro"); });
+}
+
+function vBairro(s){
+  var i = textStep(s,4,"Em qual bairro de Teófilo Otoni você mora?","Ajuda a gente a organizar sua avaliação.",
+    '<input id="in" type="text" placeholder="Seu bairro">',
+    function(v){ return v.trim().length>1 ? {value:v.trim()} : {error:""}; },
+    function(v){ data.bairro=v; go("investimento"); });
+  i.value = data.bairro; i.focus();
+}
+
+function vInvestimento(s){
+  optStep(s,5,"Sobre o investimento","A depilação é feita em pacote de sessões, com parcelamento facilitado. Na avaliação gratuita, nossa equipe monta o plano certo pra você. Faz sentido pro seu momento?",
+    ["Sim, quero agendar minha avaliação","Quero entender melhor as condições","No momento não"],
+    false, data.investimento,
+    function(v){ data.investimento=v; go("whats"); });
+}
+
+function vWhats(s){
+  var first = esc((data.nome||"").split(" ")[0]);
+  var i = textStep(s,6, first? "Show, "+first+"! Só falta o seu WhatsApp" : "Só falta o seu WhatsApp", "É por ele que a equipe da Laser 4 confirma sua avaliação.",
+    '<input id="in" type="tel" inputmode="tel" autocomplete="tel" placeholder="(33) 9 9999-9999">',
+    function(v){ return v.replace(/\D/g,"").length>=10 ? {value:v.trim()} : {error:""}; },
+    function(v){ data.whats=v; send(); track("Lead",{content_name:"Laser4 avaliacao"}); go("agenda"); });
+  i.value = data.whats; i.focus();
+}
+
+var calReady = false;
+function vAgenda(s){
+  s.innerHTML = '<p class="qlabel">Último passo</p><h2 class="qt serif">Escolha o melhor dia e horário</h2>'+
+    '<p class="qs">Avaliação gratuita e presencial de 30 minutos na Laser 4, em Teófilo Otoni.</p>'+
+    '<div id="cal" class="calbox"></div>';
+  var notes = "Procura: "+data.procura+" | Áreas: "+data.areas.join(", ")+" | Bairro: "+data.bairro+" | Investimento: "+data.investimento;
+  if(!calReady){
+    (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
+    Cal("init",{origin:"https://app.cal.com"});
+    calReady = true;
+  }
+  Cal("inline",{elementOrSelector:"#cal",calLink:CONFIG.calLink,layout:"month_view",config:{name:data.nome,notes:notes,theme:"dark"}});
+  Cal("ui",{theme:"dark",hideEventTypeDetails:true,layout:"month_view",cssVarsPerTheme:{dark:{"cal-brand":"#C9A769","cal-brand-emphasis":"#D9BC84","cal-brand-text":"#161310","cal-bg":"#121014","cal-bg-muted":"#1C1A1D"}},styles:{branding:{brandColor:"#C9A769"}}});
+  Cal("on",{action:"bookingSuccessful",callback:function(){ track("Schedule",{content_name:"Avaliacao Laser4"}); track("CompleteRegistration",{content_name:"Avaliacao Laser4"}); }});
+}
+
+initPixel();
+render();
+</script>
+</body>
+</html>
