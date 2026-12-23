@@ -113,12 +113,17 @@ var CONFIG = {
     investimento: "entry.1491224740",
     origem: "entry.1045369980",
     procura: "entry.431312330"
+  },
+  whatsNumber: "5533987515646",
+  whatsMsgs: {
+    entender: "Oi! Aqui é {nome}. Vim do anúncio da Laser4 e queria entender melhor como funciona a depilação a laser e os pacotes antes de agendar minha avaliação gratuita.",
+    momento: "Oi! Aqui é {nome}. Vi o anúncio da Laser4 e, por enquanto, não vou agendar — mas queria ficar de olho em promoções e novidades de vocês."
   }
 };
 var TOTAL = 6;
 var data = { nome:"", whats:"", procura:"", areas:[], bairro:"", investimento:"" };
 var step = "cover", history_ = [];
-var NUM = { nome:1, procura:2, areas:3, bairro:4, investimento:5, whats:6, agenda:6 };
+var NUM = { nome:1, procura:2, areas:3, bairro:4, investimento:5, whats:6, agenda:6, whatsredirect:6 };
 
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -159,7 +164,7 @@ function qn(n){ return '<p class="qlabel">Pergunta '+n+' de 6</p>'; }
 function render(){
   var s = $("screen");
   progress();
-  ({cover:vCover,nome:vNome,procura:vProcura,areas:vAreas,bairro:vBairro,investimento:vInvestimento,whats:vWhats,agenda:vAgenda})[step](s);
+  ({cover:vCover,nome:vNome,procura:vProcura,areas:vAreas,bairro:vBairro,investimento:vInvestimento,whats:vWhats,agenda:vAgenda,whatsredirect:vWhatsRedirect})[step](s);
 }
 
 function vCover(s){
@@ -260,8 +265,26 @@ function vWhats(s){
   var i = textStep(s,6, first? "Show, "+first+"! Só falta o seu WhatsApp" : "Só falta o seu WhatsApp", "É por ele que a equipe da Laser 4 confirma sua avaliação.",
     '<input id="in" type="tel" inputmode="tel" autocomplete="tel" placeholder="(33) 9 9999-9999">',
     function(v){ return v.replace(/\D/g,"").length>=10 ? {value:v.trim()} : {error:""}; },
-    function(v){ data.whats=v; send(); track("Lead",{content_name:"Laser4 avaliacao"}); go("agenda"); });
+    function(v){
+      data.whats=v; send(); track("Lead",{content_name:"Laser4 avaliacao"});
+      if(data.investimento==="Sim, quero agendar minha avaliação"){ go("agenda"); } else { go("whatsredirect"); }
+    });
   i.value = data.whats; i.focus();
+}
+
+function vWhatsRedirect(s){
+  var isEntender = data.investimento==="Quero entender melhor as condições";
+  var title = isEntender ? "Sem problema!" : "Tudo bem!";
+  var sub = isEntender
+    ? "Fala direto com a equipe da Laser 4 e tira todas as suas dúvidas sobre os pacotes."
+    : "Quando quiser saber mais, é só chamar a gente no WhatsApp.";
+  var tmpl = isEntender ? CONFIG.whatsMsgs.entender : CONFIG.whatsMsgs.momento;
+  var msg = tmpl.replace("{nome}", data.nome || "");
+  var link = "https://wa.me/"+CONFIG.whatsNumber+"?text="+encodeURIComponent(msg);
+  s.innerHTML = '<p class="qlabel">Último passo</p><h2 class="qt serif">'+title+'</h2>'+
+    '<p class="qs">'+sub+'</p>'+
+    '<a class="cta" id="wa" href="'+link+'" target="_blank" rel="noopener" style="text-decoration:none; text-align:center;">Falar no WhatsApp</a>';
+  $("wa").addEventListener("click", function(){ track("Contact",{content_name:"Laser4 whatsapp"}); });
 }
 
 var calReady = false;
